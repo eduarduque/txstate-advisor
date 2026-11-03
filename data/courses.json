@@ -146,7 +146,7 @@
       "note": "CORRECTED 2026-07-14: official prereq is (CS 2318 or CS 2325 or EE 3320) AND CS 3358 — NOT CS 3339. CS 3339 is not required for CS 3360."
     },
     "CS 4371": {
-      "name": "Computer System Security",
+      "name": "Computer Systems Security",
       "credits": 3,
       "prereqs": ["CS 3358"],
       "category": "cs_core",
@@ -163,13 +163,13 @@
       "note": "CORRECTED 2026-07-14: course was renamed/reworked; official title is now 'Compiler Construction', prereq is CS 3358 (not CS 3398). Still listed as one of the 4 capstone project-course options in the CS BS degree plan."
     },
     "CS 4326": {
-      "name": "CS Internship",
+      "name": "Human Factors of Computer Systems",
       "credits": 3,
-      "prereqs": ["CS 3398"],
+      "prereqs": ["CS 3358"],
       "category": "cs_project",
-      "offered": ["fall", "spring", "summer"],
-      "description": "Capstone project option — industry internship.",
-      "note": "UNVERIFIED 2026-07-14: not found in the official CS course catalog PDF (mycatalog.txstate.edu/courses/cs/cs.pdf) even though it's still listed on the CS BS degree-plan page as a capstone option. May be an internship-specific number handled outside the normal catalog listing (c.f. CS 4100 Computer Science Internship, 1cr). Verify title/prereq/credits with a CS advisor before planning around it."
+      "offered": ["fall", "spring"],
+      "description": "Capstone project option — human factors and ergonomics principles applied to the design and use of computer systems. Also counts as an additional writing-intensive (WI) course.",
+      "note": "CORRECTED 2026-08-19: previous entry ('CS Internship', prereq CS 3398) was wrong and self-flagged unverified. Confirmed via the official 2025-catalog-year CS BS major map (docs.gato.txst.edu/723313) and mycatalog.txstate.edu course search: CS 4326 is 'Human Factors of Computer Systems' (previously 'Human Factors'), offered F/S, prereq CS 3358 with a C or better."
     },
     "CS 4380": {
       "name": "Parallel Programming",
@@ -344,7 +344,6 @@
   "degree_requirements": {
     "CS": {
       "total_credits": 120,
-      "credits_applied": 66,
       "required_cs_core": [
         "CS 1428", "CS 2308", "CS 2315", "CS 2318",
         "CS 3358", "CS 3354", "CS 3398", "CS 3339",
@@ -375,9 +374,10 @@
         "verified": "2026-07-14"
       },
       "required_core_gen_ed": [
-        "ENG 1310", "ENG 3303", "COMM 2338", "MU 2313", "SOCI 1310",
+        "ENG 1310", "ENG 3303", "COMM 1310", "MU 2313", "SOCI 1310",
         "PHIL 1305", "HIST 1310", "HIST 1320", "POSI 2310", "POSI 2320"
       ],
+      "required_core_gen_ed_note": "CORRECTED 2026-08-19: was COMM 2338, should be COMM 1310. Per the 2025 catalog's core-curriculum table, Core 091 for CS majors specifically requires COMM 1310 (TCCN SPCH 1311) — COMM 2338 is only an alternate prereq path for CS 2315, not a gen-ed substitute for CS majors.",
       "required_natural_science": [
         "BIO 1331", "BIO 1131", "BIO 1330", "BIO 1130"
       ],
@@ -387,7 +387,9 @@
         "Engineering Technology minor: 18 credits of TEC courses (9 upper-division), selected by conference with ET advisor.",
         "Grade rule: C or better required in all CS, ENG, and MATH courses counting toward the CS major.",
         "Residency: 30 of 120 credits must be earned at Texas State.",
-        "CATALOG VERIFIED 2026-07-14 against mycatalog.txstate.edu (official TXST course catalog PDF + degree plan page). Several CS course numbers/prereqs changed from what was previously recorded here — see per-course 'note' fields for details. CS 4326 could not be verified in the official catalog PDF and should be confirmed with an advisor."
+        "CATALOG VERIFIED 2026-07-14 against mycatalog.txstate.edu (official TXST course catalog PDF + degree plan page). Several CS course numbers/prereqs changed from what was previously recorded here — see per-course 'note' fields for details.",
+        "RE-VERIFIED 2026-08-19 against the official 2025-catalog-year CS BS major map (docs.gato.txst.edu/723313/2025 - BS - Computer Science.pdf) and live mycatalog.txstate.edu course search. Fixed CS 4326 (was wrong/unverified) and the COMM 1310/2338 gen-ed mixup — see those courses' notes.",
+        "CATALOG YEAR WARNING: mycatalog.txstate.edu's live/default site now serves the 2026-2027 catalog, which changed the CS core sequence (adds CS 2325 as a required core course, drops CS 3339 from the required core). This data file intentionally targets the 2025-2026 catalog year per the student's presumed cohort. If the student is actually on the 2026-2027 catalog (or later), this data needs a full re-pass — confirm catalog year with the student/advisor before trusting course requirements."
       ]
     }
   }
