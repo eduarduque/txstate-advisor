@@ -76,7 +76,7 @@ def call_api_with_retry(system: str, messages: list, retries: int = 3) -> str:
     for attempt in range(retries):
         try:
             response = client.messages.create(
-                model="claude-sonnet-5",
+                model="claude-sonnet-5-5",
                 max_tokens=8000,
                 system=system,
                 messages=messages,
