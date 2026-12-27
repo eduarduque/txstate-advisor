@@ -1,4 +1,5 @@
 .env
-data/student_profile.json
+data/student_profile*.json
+*.bak*
 __pycache__/
 *.pyc
