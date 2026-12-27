@@ -1,3 +1,4 @@
+import copy
 import json
 from pathlib import Path
 
@@ -13,8 +14,9 @@ DEFAULT_PROFILE = {
 
 def load_profile() -> dict:
     if not PROFILE_PATH.exists():
-        save_profile(DEFAULT_PROFILE)
-        return DEFAULT_PROFILE.copy()
+        profile = copy.deepcopy(DEFAULT_PROFILE)
+        save_profile(profile)
+        return profile
     with open(PROFILE_PATH, encoding="utf-8") as f:
         return json.load(f)
 

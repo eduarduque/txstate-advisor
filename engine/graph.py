@@ -1,4 +1,5 @@
 import json
+import re
 import networkx as nx
 from pathlib import Path
 
@@ -17,6 +18,28 @@ def build_graph(courses: dict) -> nx.DiGraph:
         for prereq in info.get("prereqs", []):
             G.add_edge(prereq, code)
     return G
+
+
+def planned_courses(profile: dict) -> list[str]:
+    """Course codes already registered for a coming term.
+
+    Reads `planned_next_semester` and any `<term>_registered` block, whose entries
+    may carry extra text such as a section number.
+    """
+    entries = list(profile.get("planned_next_semester", []))
+    for key, value in profile.items():
+        if key.endswith("_registered") and isinstance(value, dict):
+            entries += value.get("courses", [])
+
+    done = set(profile.get("completed", [])) | set(profile.get("in_progress", []))
+    planned = []
+    for entry in entries:
+        match = re.match(r"([A-Z]{2,4})\s*(\d{4})", str(entry))
+        if match:
+            code = f"{match[1]} {match[2]}"
+            if code not in done and code not in planned:
+                planned.append(code)
+    return planned
 
 
 def eligible_courses(completed: list[str], in_progress: list[str], planned: list[str], courses: dict) -> list[str]:
@@ -43,12 +66,13 @@ def remaining_requirements(completed: list[str], in_progress: list[str], planned
     missing_gen_ed = [c for c in req.get("required_core_gen_ed", []) if c not in satisfied]
     missing_natural_science = [c for c in req.get("required_natural_science", []) if c not in satisfied]
 
-    project_done = any(c in satisfied for c in req.get("required_cs_project_choose_one", []))
     project_options = req.get("required_cs_project_choose_one", [])
+    project_done = any(c in satisfied for c in project_options)
 
-    completed_electives = [c for c in completed if c in req.get("cs_elective_pool", [])]
+    # Same rule as the lists above: anything finished, under way or registered counts
+    scheduled_electives = [c for c in req.get("cs_elective_pool", []) if c in satisfied]
     elective_credits_done = sum(
-        data["courses"].get(c, {}).get("credits", 3) for c in completed_electives
+        data["courses"].get(c, {}).get("credits", 3) for c in scheduled_electives
     )
     elective_credits_needed = max(0, req.get("cs_advanced_electives_credits_needed", 12) - elective_credits_done)
 
@@ -85,7 +109,7 @@ def build_context_for_llm(profile: dict, data: dict) -> str:
     major = profile.get("major", "CS")
     courses = data["courses"]
 
-    planned = profile.get("planned_next_semester", [])
+    planned = planned_courses(profile)
 
     eligible = eligible_now(completed, in_progress, planned, courses)
     eligible_pending = [
@@ -101,7 +125,8 @@ def build_context_for_llm(profile: dict, data: dict) -> str:
     notes = profile.get("notes", [])
     transfer = profile.get("transfer_open_electives", [])
     pre_major = profile.get("pre_major", False)
-    f1_status = profile.get("f1_status", False)
+    visa = profile.get("international_student_status", {}).get("status", "")
+    f1_status = profile.get("f1_status", "F-1" in str(visa))
 
     transfer_summary = "; ".join(
         f"{t['txst_equiv']} ({t['original']}, {t['credits']}cr, {t['grade']})" for t in transfer
@@ -119,7 +144,7 @@ def build_context_for_llm(profile: dict, data: dict) -> str:
         f"GPA (TXST): {profile.get('gpa_txst', '?')} | GPA (overall): {profile.get('gpa_overall', '?')} | Credits: {profile.get('credits_applied', '?')}/{profile.get('credits_required', 120)}",
         f"Completed: {', '.join(completed) if completed else 'none'}",
         f"In Progress (current term): {', '.join(in_progress) if in_progress else 'none'}",
-        f"Preregistered (next term): {', '.join(planned) if planned else 'none'}",
+        f"Registered for a coming term: {', '.join(planned) if planned else 'none'}",
         f"Transfer open electives (count toward 120cr, not toward CS major reqs): {transfer_summary}",
         "",
         "COURSES ELIGIBLE TO TAKE NOW (all prereqs completed, not yet started):",
@@ -128,7 +153,7 @@ def build_context_for_llm(profile: dict, data: dict) -> str:
         "COURSES ELIGIBLE NEXT TERM (prereqs currently in progress — pending passing grade):",
         *eligible_pending_lines,
         "",
-        "STILL NEEDED TO GRADUATE:",
+        "STILL NEEDED TO GRADUATE (beyond courses finished, in progress or registered):",
         f"  Missing CS core: {', '.join(remaining['missing_cs_core']) if remaining['missing_cs_core'] else 'none'}",
         f"  Missing math: {', '.join(remaining['missing_math']) if remaining['missing_math'] else 'none'}",
         f"  Missing gen ed: {', '.join(remaining['missing_gen_ed']) if remaining['missing_gen_ed'] else 'none'}",

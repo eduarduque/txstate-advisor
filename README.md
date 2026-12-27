@@ -37,6 +37,15 @@ python advisor.py
 - `taking CS 2308` — mark a course as in progress
 - `quit` — exit
 
+## Tests
+
+```bash
+pip install pytest
+python -m pytest
+```
+
+They check the prereq and graduation logic with made-up students, and that every course in the catalog data points to courses that exist. They don't call Claude.
+
 ## Key files
 
 - `data/courses.json` — TX State CS degree plan (courses, prereqs, requirements). Update this if the catalog changes.
