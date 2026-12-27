@@ -3,7 +3,8 @@ import pytest
 
 from engine import profile as profiles
 from engine.graph import (
-    build_context_for_llm, build_graph, eligible_courses, load_data, planned_courses, remaining_requirements,
+    build_context_for_llm, build_graph, eligible_courses, eligible_now, load_data, planned_courses,
+    remaining_requirements,
 )
 
 
@@ -25,10 +26,13 @@ def test_catalog_has_no_unknown_courses_or_prereq_loops(data):
 
 def test_course_opens_only_when_its_prereqs_are_completed(data):
     courses = data["courses"]
-    assert "CS 2308" not in eligible_courses([], [], [], courses)
-    assert "CS 2308" not in eligible_courses([], ["CS 1428"], [], courses)
-    assert "CS 2308" in eligible_courses(["CS 1428"], [], [], courses)
-    assert "CS 2308" not in eligible_courses(["CS 1428"], [], ["CS 2308"], courses)
+    assert "CS 2308" not in eligible_now([], [], [], courses)
+    assert "CS 2308" in eligible_now(["CS 1428"], [], [], courses)
+    assert "CS 2308" not in eligible_now(["CS 1428"], [], ["CS 2308"], courses)
+
+    # A prereq in progress opens the course for next term only
+    assert "CS 2308" not in eligible_now([], ["CS 1428"], [], courses)
+    assert "CS 2308" in eligible_courses([], ["CS 1428"], [], courses)
 
 
 def test_registered_courses_are_found():
@@ -56,6 +60,15 @@ def test_context_works_for_a_blank_profile(data):
     text = build_context_for_llm(profiles.DEFAULT_PROFILE, data)
     assert "Completed: none" in text
     assert "Missing CS core: CS 1428" in text
+
+
+@pytest.mark.parametrize("student, answer", [
+    ({}, "No"),
+    ({"f1_status": True}, "YES"),
+    ({"international_student_status": {"status": "F-1"}}, "YES"),
+])
+def test_context_flags_f1_students(data, student, answer):
+    assert f"F-1 international student: {answer}" in build_context_for_llm(student, data)
 
 
 def test_new_profiles_do_not_share_data(tmp_path, monkeypatch):

@@ -43,6 +43,30 @@ Full-Time Enrollment Requirement (F-1):
 - Credits from Texas State and the other institution can be combined to meet the 12-credit minimum.
 - Dropping any course that would result in less than full-time enrollment requires prior authorization from ISSS.
 - This full-time requirement applies for the entire semester, not just at registration.
+- Hybrid courses with required in-person meetings count as face-to-face, not online.
+- Winter Intersession hours count toward Spring; May Intersession hours count toward Summer.
+
+Summer (F-1):
+- Summer is an authorized break: full-time enrollment is NOT required in summer (unless the student's first TXST semester started in summer). Summer courses are optional, which makes summer the main lever for accelerating graduation without risking fall/spring status.
+
+Final Term (F-1):
+- Online-only enrollment is not allowed in the final term. If only one course remains, it cannot be online/distance learning.
+- A Reduced Course Load (RCL) for the final semester (fewer than 12 hours when that is all that remains) must be approved by ISSS BEFORE the term. Other RCL categories: Academic and Medical.
+
+Employment (F-1):
+- On-campus jobs: allowed without ISSS approval with a valid TXST I-20; max 20 hours/week during fall and spring, more than 20 allowed in summer and official breaks.
+- Any off-campus work (including internships) requires ISSS authorization first. Working off campus without authorization is a status violation.
+- CPT (Curricular Practical Training): for internships/co-ops that are part of the curriculum. Requires one full academic year (fall + spring) of full-time lawful enrollment first; requires ISSS approval before starting. 12+ months of full-time CPT makes the student ineligible for OPT — flag this whenever CPT plans come up.
+- OPT (Optional Practical Training): up to 12 months of work related to the major, typically used after graduation; needs an ISSS recommendation and USCIS approval (Form I-765).
+- STEM OPT extension: CS is generally a STEM-designated field (confirm the CIP code on the I-20), allowing a 24-month extension after the initial 12-month OPT. Requires an E-Verify employer, paid work of at least 20 hours/week, and a Form I-983 training plan. Apply within 90 days before the initial OPT end date.
+
+Other Status Obligations (F-1):
+- Report address changes to ISSS within 10 days; report changes of major/minor.
+- Get an ISSS travel signature on the I-20 before international travel.
+- Request an I-20 program extension BEFORE the I-20 end date if graduation will slip past it — check this whenever a degree timeline extends.
+- Proof of health insurance (or approved waiver) each semester.
+
+For any immigration/F-1 question, give the general rule above, then tell the student to confirm with ISSS (international@txstate.edu, 512-245-7966, J.C. Kellam Building Room 314). Never present an F-1 answer as final authorization.
 
 {context}
 """
@@ -52,12 +76,15 @@ def call_api_with_retry(system: str, messages: list, retries: int = 3) -> str:
     for attempt in range(retries):
         try:
             response = client.messages.create(
-                model="claude-sonnet-4-6",
-                max_tokens=1024,
+                model="claude-sonnet-5-5",
+                max_tokens=8000,
                 system=system,
                 messages=messages,
             )
-            return response.content[0].text
+            for block in response.content:
+                if block.type == "text":
+                    return block.text
+            return "The advisor didn't return a text response. Please try again."
         except anthropic.RateLimitError:
             if attempt < retries - 1:
                 time.sleep(2 ** attempt)

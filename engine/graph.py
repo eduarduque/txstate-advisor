@@ -43,14 +43,15 @@ def planned_courses(profile: dict) -> list[str]:
 
 
 def eligible_courses(completed: list[str], in_progress: list[str], planned: list[str], courses: dict) -> list[str]:
-    """Return courses whose prereqs are all satisfied and are not already scheduled."""
+    """Return courses whose prereqs are satisfied (completed or currently in progress) and are not already scheduled."""
     already_scheduled = set(completed) | set(in_progress) | set(planned)
+    prereqs_satisfied_by = set(completed) | set(in_progress)
     result = []
     for code, info in courses.items():
         if code in already_scheduled:
             continue
         prereqs = set(info.get("prereqs", []))
-        if prereqs.issubset(set(completed)):
+        if prereqs.issubset(prereqs_satisfied_by):
             result.append(code)
     return result
 
@@ -88,6 +89,19 @@ def remaining_requirements(completed: list[str], in_progress: list[str], planned
     }
 
 
+def eligible_now(completed: list[str], in_progress: list[str], planned: list[str], courses: dict) -> list[str]:
+    """Return courses whose prereqs are fully completed (not just in progress) and are not already scheduled."""
+    already_scheduled = set(completed) | set(in_progress) | set(planned)
+    result = []
+    for code, info in courses.items():
+        if code in already_scheduled:
+            continue
+        prereqs = set(info.get("prereqs", []))
+        if prereqs.issubset(set(completed)):
+            result.append(code)
+    return result
+
+
 def build_context_for_llm(profile: dict, data: dict) -> str:
     """Build the text block Claude will reason over."""
     completed = profile.get("completed", [])
@@ -97,7 +111,11 @@ def build_context_for_llm(profile: dict, data: dict) -> str:
 
     planned = planned_courses(profile)
 
-    eligible = eligible_courses(completed, in_progress, planned, courses)
+    eligible = eligible_now(completed, in_progress, planned, courses)
+    eligible_pending = [
+        c for c in eligible_courses(completed, in_progress, planned, courses)
+        if c not in eligible
+    ]
     remaining = remaining_requirements(completed, in_progress, planned, major, data)
 
     def course_line(code):
@@ -107,26 +125,33 @@ def build_context_for_llm(profile: dict, data: dict) -> str:
     notes = profile.get("notes", [])
     transfer = profile.get("transfer_open_electives", [])
     pre_major = profile.get("pre_major", False)
+    visa = profile.get("international_student_status", {}).get("status", "")
+    f1_status = profile.get("f1_status", "F-1" in str(visa))
 
     transfer_summary = "; ".join(
         f"{t['txst_equiv']} ({t['original']}, {t['credits']}cr, {t['grade']})" for t in transfer
     ) if transfer else "none"
 
     eligible_lines = [course_line(c) for c in eligible] if eligible else ["  none"]
+    eligible_pending_lines = [course_line(c) for c in eligible_pending] if eligible_pending else ["  none"]
 
     lines = [
         "STUDENT PROFILE",
         f"Name: {profile.get('name', '?')} | Major: {major} | Minor: {profile.get('minor', 'none')}",
         f"Classification: {profile.get('classification', '?')} | Catalog: {profile.get('catalog_year', '?')}",
         f"Pre-major status: {'YES — not yet formally admitted to CS major' if pre_major else 'No — admitted'}",
+        f"F-1 international student: {'YES — apply the F-1 rules below for concurrent enrollment, online-course limits, and full-time enrollment' if f1_status else 'No'}",
         f"GPA (TXST): {profile.get('gpa_txst', '?')} | GPA (overall): {profile.get('gpa_overall', '?')} | Credits: {profile.get('credits_applied', '?')}/{profile.get('credits_required', 120)}",
         f"Completed: {', '.join(completed) if completed else 'none'}",
-        f"In progress: {', '.join(in_progress) if in_progress else 'none'}",
+        f"In Progress (current term): {', '.join(in_progress) if in_progress else 'none'}",
         f"Registered for a coming term: {', '.join(planned) if planned else 'none'}",
         f"Transfer open electives (count toward 120cr, not toward CS major reqs): {transfer_summary}",
         "",
-        "COURSES ELIGIBLE TO TAKE NOW (all prereqs met, not yet started):",
+        "COURSES ELIGIBLE TO TAKE NOW (all prereqs completed, not yet started):",
         *eligible_lines,
+        "",
+        "COURSES ELIGIBLE NEXT TERM (prereqs currently in progress — pending passing grade):",
+        *eligible_pending_lines,
         "",
         "STILL NEEDED TO GRADUATE (beyond courses finished, in progress or registered):",
         f"  Missing CS core: {', '.join(remaining['missing_cs_core']) if remaining['missing_cs_core'] else 'none'}",

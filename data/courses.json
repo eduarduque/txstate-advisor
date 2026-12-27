@@ -1,646 +1,647 @@
 {
- "courses": {
-  "MATH 1315": {
-   "name": "College Algebra",
-   "credits": 3,
-   "prereqs": [],
-   "category": "math_prereq",
-   "offered": [
-    "fall",
-    "spring",
-    "summer"
-   ]
+  "courses": {
+    "MATH 1315": {
+      "name": "College Algebra",
+      "credits": 3,
+      "prereqs": [],
+      "category": "math_prereq",
+      "offered": [
+        "fall",
+        "spring",
+        "summer"
+      ]
+    },
+    "MATH 2417": {
+      "name": "Pre-Calculus",
+      "credits": 4,
+      "prereqs": [
+        "MATH 1315"
+      ],
+      "category": "math_prereq",
+      "offered": [
+        "fall",
+        "spring"
+      ],
+      "test_alternatives": {
+        "note": "Any ONE of these also satisfies the prereq instead of MATH 1315/1319 with a C:",
+        "ACT_Math": 24,
+        "ACT_Math_new": 25,
+        "SAT_Math": 550,
+        "Accuplacer_College_Mathematics": 86,
+        "Compass_College_Algebra": 46,
+        "Accuplacer_AAF": 263
+      }
+    },
+    "MATH 2471": {
+      "name": "Calculus I",
+      "credits": 4,
+      "prereqs": [
+        "MATH 2417"
+      ],
+      "category": "math_core",
+      "offered": [
+        "fall",
+        "spring",
+        "summer"
+      ],
+      "test_alternatives": {
+        "note": "Any ONE of these lets you register for Calc I WITHOUT taking MATH 2417 Pre-Calc at all:",
+        "ACT_Math": 27,
+        "SAT_Math": 600,
+        "Accuplacer_College_Mathematics": 103,
+        "Compass_Trigonometry": 46,
+        "Accuplacer_AAF": 276
+      }
+    },
+    "MATH 2472": {
+      "name": "Calculus II",
+      "credits": 4,
+      "prereqs": [
+        "MATH 2471"
+      ],
+      "category": "math_core",
+      "offered": [
+        "fall",
+        "spring",
+        "summer"
+      ],
+      "offered_source": "Official TXST 2025-catalog BS CS flowchart, checked 2026-12-15"
+    },
+    "MATH 2358": {
+      "name": "Discrete Mathematics I",
+      "credits": 3,
+      "prereqs": [
+        "MATH 1315"
+      ],
+      "category": "math_major",
+      "offered": [
+        "fall",
+        "spring",
+        "summer"
+      ],
+      "offered_source": "Official TXST 2025-catalog BS CS flowchart, checked 2026-12-15"
+    },
+    "MATH 3398": {
+      "name": "Discrete Mathematics II",
+      "credits": 3,
+      "prereqs": [
+        "MATH 2358"
+      ],
+      "category": "math_major",
+      "offered": [
+        "fall",
+        "spring",
+        "summer"
+      ],
+      "offered_source": "Official TXST 2025-catalog BS CS flowchart, checked 2026-12-15"
+    },
+    "MATH 3305": {
+      "name": "Introduction to Probability and Statistics",
+      "credits": 3,
+      "prereqs": [
+        "MATH 2472"
+      ],
+      "category": "math_major",
+      "offered": [
+        "fall",
+        "spring",
+        "summer"
+      ],
+      "note": "CORRECTED 2026-07-14: official catalog requires MATH 2472 (Calc II), not MATH 2471. This pushes CS 4347 (needs MATH 3305) later than previously planned.",
+      "offered_source": "Official TXST 2025-catalog BS CS flowchart, checked 2026-12-15"
+    },
+    "CS 1428": {
+      "name": "Foundations of Computer Science I",
+      "credits": 4,
+      "prereqs": [
+        "MATH 1315"
+      ],
+      "category": "cs_core",
+      "offered": [
+        "fall",
+        "spring",
+        "summer"
+      ],
+      "description": "Intro to programming. Entry point to CS major.",
+      "test_alternatives": {
+        "ACT_Math": 24,
+        "SAT_Math": 550,
+        "Accuplacer_College_Mathematics": 86,
+        "Accuplacer_AAF": 263
+      }
+    },
+    "CS 2308": {
+      "name": "Foundations of Computer Science II",
+      "credits": 3,
+      "prereqs": [
+        "CS 1428"
+      ],
+      "category": "cs_core",
+      "offered": [
+        "fall",
+        "spring",
+        "summer"
+      ],
+      "description": "Continuation of CS 1428. OOP, data abstraction.",
+      "offered_source": "Official TXST 2025-catalog BS CS flowchart, checked 2026-12-15"
+    },
+    "CS 2315": {
+      "name": "Computer Ethics",
+      "credits": 3,
+      "prereqs": [
+        "CS 1428",
+        "COMM 1310",
+        "ENG 1310",
+        "PHIL 1305"
+      ],
+      "category": "cs_core",
+      "offered": [
+        "fall",
+        "spring"
+      ],
+      "description": "Ethics, privacy, intellectual property in computing.",
+      "note": "CORRECTED 2026-07-14: official prereq is CS 1428 AND (COMM 1310 or COMM 2338) AND (ENG 1310/1320/1321/3303) AND (PHIL 1305 or 1320), all C or better. Eduardo already satisfies all of these."
+    },
+    "CS 2318": {
+      "name": "Assembly Language",
+      "credits": 3,
+      "prereqs": [
+        "CS 2308",
+        "MATH 2358"
+      ],
+      "category": "cs_core",
+      "offered": [
+        "fall",
+        "spring",
+        "summer"
+      ],
+      "description": "Low-level programming, memory, registers, system calls.",
+      "note": "CORRECTED 2026-07-14: official prereq is CS 2308 AND MATH 2358, not just CS 1428. Credits corrected 4->3 per catalog. Interchangeable with CS 2325 (Computer Organization) for downstream prereqs.",
+      "offered_source": "Official TXST 2025-catalog BS CS flowchart, checked 2026-12-15"
+    },
+    "CS 3358": {
+      "name": "Data Structures and Algorithms",
+      "credits": 3,
+      "prereqs": [
+        "CS 2308",
+        "MATH 2358"
+      ],
+      "category": "cs_core",
+      "offered": [
+        "fall",
+        "spring",
+        "summer"
+      ],
+      "description": "Core algorithms, complexity, linked lists, trees, graphs.",
+      "offered_source": "Official TXST 2025-catalog BS CS flowchart, checked 2026-12-15"
+    },
+    "CS 3354": {
+      "name": "Object-Oriented Design and Programming",
+      "credits": 3,
+      "prereqs": [
+        "CS 3358"
+      ],
+      "category": "cs_core",
+      "offered": [
+        "fall",
+        "spring",
+        "summer"
+      ],
+      "description": "OOP design principles, patterns, UML.",
+      "note": "CORRECTED 2026-07-14: official prereq is CS 3358, not CS 2308. This means CS 3354 now comes AFTER CS 3358 in sequence, not parallel to it.",
+      "offered_source": "Official TXST 2025-catalog BS CS flowchart, checked 2026-12-15"
+    },
+    "CS 3398": {
+      "name": "Software Engineering",
+      "credits": 3,
+      "prereqs": [
+        "CS 3354",
+        "CS 3358",
+        "CS 2315"
+      ],
+      "category": "cs_core",
+      "offered": [
+        "fall",
+        "spring",
+        "summer"
+      ],
+      "description": "Software lifecycle, requirements, design, testing.",
+      "note": "CORRECTED 2026-07-14: official prereq also requires CS 2315 (or EE 2300), not just CS 3354 + CS 3358.",
+      "offered_source": "Official TXST 2025-catalog BS CS flowchart, checked 2026-12-15"
+    },
+    "CS 3339": {
+      "name": "Computer Architecture",
+      "credits": 3,
+      "prereqs": [
+        "CS 2308",
+        "CS 2318"
+      ],
+      "category": "cs_core",
+      "offered": [
+        "fall",
+        "spring",
+        "summer"
+      ],
+      "description": "CPU design, pipelining, memory hierarchy, performance. (CS 2318 or CS 2325 or EE 3320 all satisfy this slot.)",
+      "offered_source": "Official TXST 2025-catalog BS CS flowchart, checked 2026-12-15"
+    },
+    "CS 3360": {
+      "name": "Computing Systems Fundamentals",
+      "credits": 3,
+      "prereqs": [
+        "CS 2318",
+        "CS 3358"
+      ],
+      "category": "cs_core",
+      "offered": [
+        "fall",
+        "spring"
+      ],
+      "description": "OS concepts, concurrency, systems programming.",
+      "note": "CORRECTED 2026-07-14: official prereq is (CS 2318 or CS 2325 or EE 3320) AND CS 3358 — NOT CS 3339. CS 3339 is not required for CS 3360.",
+      "offered_source": "Official TXST 2025-catalog BS CS flowchart, checked 2026-12-15"
+    },
+    "CS 4371": {
+      "name": "Computer Systems Security",
+      "credits": 3,
+      "prereqs": [
+        "CS 3358"
+      ],
+      "category": "cs_core",
+      "offered": [
+        "fall",
+        "spring"
+      ],
+      "description": "Security principles, cryptography, vulnerabilities, defense.",
+      "offered_source": "Official TXST 2025-catalog BS CS flowchart, checked 2026-12-15"
+    },
+    "CS 4318": {
+      "name": "Compiler Construction",
+      "credits": 3,
+      "prereqs": [
+        "CS 3358"
+      ],
+      "category": "cs_project",
+      "offered": [
+        "fall",
+        "spring"
+      ],
+      "description": "Capstone project option — lexical analysis, parsing, code generation.",
+      "note": "CORRECTED 2026-07-14: course was renamed/reworked; official title is now 'Compiler Construction', prereq is CS 3358 (not CS 3398). Still listed as one of the 4 capstone project-course options in the CS BS degree plan."
+    },
+    "CS 4326": {
+      "name": "Human Factors of Computer Systems",
+      "credits": 3,
+      "prereqs": [
+        "CS 3358"
+      ],
+      "category": "cs_project",
+      "offered": [
+        "fall",
+        "spring"
+      ],
+      "description": "Capstone project option — human factors and ergonomics principles applied to the design and use of computer systems. Also counts as an additional writing-intensive (WI) course.",
+      "note": "CORRECTED 2026-08-19: previous entry ('CS Internship', prereq CS 3398) was wrong and self-flagged unverified. Confirmed via the official 2025-catalog-year CS BS major map (docs.gato.txst.edu/723313) and mycatalog.txstate.edu course search: CS 4326 is 'Human Factors of Computer Systems' (previously 'Human Factors'), offered F/S, prereq CS 3358 with a C or better."
+    },
+    "CS 4380": {
+      "name": "Parallel Programming",
+      "credits": 3,
+      "prereqs": [
+        "CS 2318",
+        "CS 3360"
+      ],
+      "category": "cs_project",
+      "offered": [
+        "fall",
+        "spring"
+      ],
+      "description": "Capstone project option — multi-core, GPU, and distributed-memory parallel programming.",
+      "note": "CORRECTED 2026-07-14: official title is now 'Parallel Programming' (not 'Undergraduate Research'), prereq is (CS 2318 or CS 2325 or EE 3320) AND CS 3360, not CS 3398. Still listed as one of the 4 capstone project-course options in the CS BS degree plan."
+    },
+    "CS 4398": {
+      "name": "Software Engineering Project",
+      "credits": 3,
+      "prereqs": [
+        "CS 3398"
+      ],
+      "category": "cs_project",
+      "offered": [
+        "fall",
+        "spring"
+      ],
+      "description": "Capstone project option — team software project."
+    },
+    "CS 4332": {
+      "name": "Introduction to Database Systems",
+      "credits": 3,
+      "prereqs": [
+        "CS 3358"
+      ],
+      "category": "cs_elective",
+      "offered": [
+        "fall",
+        "spring"
+      ],
+      "note": "CORRECTED 2026-07-14: this replaces the old 'CS 4347 Database Systems' entry — database systems is now numbered CS 4332, not CS 4347."
+    },
+    "CS 4346": {
+      "name": "Introduction to Artificial Intelligence",
+      "credits": 3,
+      "prereqs": [
+        "CS 3358"
+      ],
+      "category": "cs_elective",
+      "offered": [
+        "fall",
+        "spring"
+      ],
+      "note": "CORRECTED 2026-07-14: prereq is CS 3358 only, MATH 3305 is NOT required for this course (that was a data error). Now includes Generative AI content per updated description."
+    },
+    "CS 4310": {
+      "name": "Computer Networks",
+      "credits": 3,
+      "prereqs": [
+        "CS 3360"
+      ],
+      "category": "cs_elective",
+      "offered": [
+        "fall",
+        "spring"
+      ],
+      "note": "CORRECTED 2026-07-14: this replaces the old 'CS 4392 Computer Networks' entry — computer networks is now numbered CS 4310, not CS 4392, and requires CS 3360 (not CS 3358)."
+    },
+    "CS 4347": {
+      "name": "Introduction to Machine Learning",
+      "credits": 3,
+      "prereqs": [
+        "CS 3358",
+        "MATH 3305"
+      ],
+      "category": "cs_elective",
+      "offered": [
+        "fall",
+        "spring"
+      ],
+      "note": "CORRECTED 2026-07-14: CS 4347 now means 'Introduction to Machine Learning' (this replaces the old 'CS 4375 Machine Learning' entry — CS 4375 no longer exists as a separate undergrad course). Still requires MATH 3305, which now requires MATH 2472 (Calc II) — this course lands late in the plan."
+    },
+    "ENG 1310": {
+      "name": "College Writing I",
+      "credits": 3,
+      "prereqs": [],
+      "category": "gen_ed",
+      "offered": [
+        "fall",
+        "spring",
+        "summer"
+      ]
+    },
+    "ENG 3303": {
+      "name": "Technical Writing",
+      "credits": 3,
+      "prereqs": [],
+      "category": "gen_ed",
+      "offered": [
+        "fall",
+        "spring"
+      ]
+    },
+    "COMM 2338": {
+      "name": "Public Speaking",
+      "credits": 3,
+      "prereqs": [],
+      "category": "gen_ed",
+      "offered": [
+        "fall",
+        "spring"
+      ]
+    },
+    "COMM 1310": {
+      "name": "Fundamentals of Human Communication",
+      "credits": 3,
+      "prereqs": [],
+      "category": "gen_ed",
+      "offered": [
+        "fall",
+        "spring",
+        "summer"
+      ]
+    },
+    "SOCI 1310": {
+      "name": "Introduction to Sociology",
+      "credits": 3,
+      "prereqs": [],
+      "category": "gen_ed",
+      "offered": [
+        "fall",
+        "spring"
+      ]
+    },
+    "MU 2313": {
+      "name": "Introduction to Fine Arts",
+      "credits": 3,
+      "prereqs": [],
+      "category": "gen_ed",
+      "offered": [
+        "fall",
+        "spring"
+      ]
+    },
+    "PHIL 1305": {
+      "name": "Philosophy and Critical Thinking",
+      "credits": 3,
+      "prereqs": [],
+      "category": "gen_ed",
+      "offered": [
+        "fall",
+        "spring"
+      ]
+    },
+    "HIST 1310": {
+      "name": "History of the United States to 1877",
+      "credits": 3,
+      "prereqs": [],
+      "category": "gen_ed",
+      "offered": [
+        "fall",
+        "spring",
+        "summer"
+      ]
+    },
+    "HIST 1320": {
+      "name": "History of the United States Since 1877",
+      "credits": 3,
+      "prereqs": [],
+      "category": "gen_ed",
+      "offered": [
+        "fall",
+        "spring",
+        "summer"
+      ]
+    },
+    "POSI 2310": {
+      "name": "Principles of American Government",
+      "credits": 3,
+      "prereqs": [],
+      "category": "gen_ed",
+      "offered": [
+        "fall",
+        "spring",
+        "summer"
+      ]
+    },
+    "POSI 2320": {
+      "name": "Functions of American Government",
+      "credits": 3,
+      "prereqs": [],
+      "category": "gen_ed",
+      "offered": [
+        "fall",
+        "spring"
+      ]
+    },
+    "BIO 1331": {
+      "name": "Organismal Biology",
+      "credits": 3,
+      "prereqs": [],
+      "category": "natural_science",
+      "offered": [
+        "fall",
+        "spring"
+      ]
+    },
+    "BIO 1131": {
+      "name": "Organismal Biology Lab",
+      "credits": 1,
+      "prereqs": [],
+      "category": "natural_science",
+      "offered": [
+        "fall",
+        "spring"
+      ]
+    },
+    "BIO 1330": {
+      "name": "Cell and Molecular Biology",
+      "credits": 3,
+      "prereqs": [],
+      "category": "natural_science",
+      "offered": [
+        "fall",
+        "spring"
+      ]
+    },
+    "BIO 1130": {
+      "name": "Cell and Molecular Biology Lab",
+      "credits": 1,
+      "prereqs": [],
+      "category": "natural_science",
+      "offered": [
+        "fall",
+        "spring"
+      ]
+    },
+    "ACC 2301": {
+      "name": "Accounting in Organizations and Society",
+      "credits": 3,
+      "prereqs": [],
+      "category": "open_elective",
+      "offered": [
+        "fall",
+        "spring"
+      ]
+    },
+    "ECO 2315": {
+      "name": "Principles of Macroeconomics",
+      "credits": 3,
+      "prereqs": [],
+      "category": "open_elective",
+      "offered": [
+        "fall",
+        "spring",
+        "summer"
+      ]
+    }
   },
-  "MATH 2417": {
-   "name": "Pre-Calculus",
-   "credits": 4,
-   "prereqs": [
-    "MATH 1315"
-   ],
-   "category": "math_prereq",
-   "offered": [
-    "fall",
-    "spring"
-   ],
-   "test_alternatives": {
-    "note": "Any ONE of these also satisfies the prereq instead of MATH 1315/1319 with a C:",
-    "ACT_Math": 24,
-    "ACT_Math_new": 25,
-    "SAT_Math": 550,
-    "Accuplacer_College_Mathematics": 86,
-    "Compass_College_Algebra": 46,
-    "Accuplacer_AAF": 263
-   }
-  },
-  "MATH 2471": {
-   "name": "Calculus I",
-   "credits": 4,
-   "prereqs": [
-    "MATH 2417"
-   ],
-   "category": "math_core",
-   "offered": [
-    "fall",
-    "spring",
-    "summer"
-   ],
-   "test_alternatives": {
-    "note": "Any ONE of these lets you register for Calc I WITHOUT taking MATH 2417 Pre-Calc at all:",
-    "ACT_Math": 27,
-    "SAT_Math": 600,
-    "Accuplacer_College_Mathematics": 103,
-    "Compass_Trigonometry": 46,
-    "Accuplacer_AAF": 276
-   }
-  },
-  "MATH 2472": {
-   "name": "Calculus II",
-   "credits": 4,
-   "prereqs": [
-    "MATH 2471"
-   ],
-   "category": "math_core",
-   "offered": [
-    "fall",
-    "spring",
-    "summer"
-   ],
-   "offered_source": "Official TXST 2025-catalog BS CS flowchart, checked 2026-12-15"
-  },
-  "MATH 2358": {
-   "name": "Discrete Mathematics I",
-   "credits": 3,
-   "prereqs": [
-    "MATH 1315"
-   ],
-   "category": "math_major",
-   "offered": [
-    "fall",
-    "spring",
-    "summer"
-   ],
-   "offered_source": "Official TXST 2025-catalog BS CS flowchart, checked 2026-12-15"
-  },
-  "MATH 3398": {
-   "name": "Discrete Mathematics II",
-   "credits": 3,
-   "prereqs": [
-    "MATH 2358"
-   ],
-   "category": "math_major",
-   "offered": [
-    "fall",
-    "spring",
-    "summer"
-   ],
-   "offered_source": "Official TXST 2025-catalog BS CS flowchart, checked 2026-12-15"
-  },
-  "MATH 3305": {
-   "name": "Introduction to Probability and Statistics",
-   "credits": 3,
-   "prereqs": [
-    "MATH 2472"
-   ],
-   "category": "math_major",
-   "offered": [
-    "fall",
-    "spring",
-    "summer"
-   ],
-   "note": "CORRECTED 2026-07-14: official catalog requires MATH 2472 (Calc II), not MATH 2471. This pushes CS 4347 (needs MATH 3305) later than previously planned.",
-   "offered_source": "Official TXST 2025-catalog BS CS flowchart, checked 2026-12-15"
-  },
-  "CS 1428": {
-   "name": "Foundations of Computer Science I",
-   "credits": 4,
-   "prereqs": [
-    "MATH 1315"
-   ],
-   "category": "cs_core",
-   "offered": [
-    "fall",
-    "spring",
-    "summer"
-   ],
-   "description": "Intro to programming. Entry point to CS major.",
-   "test_alternatives": {
-    "ACT_Math": 24,
-    "SAT_Math": 550,
-    "Accuplacer_College_Mathematics": 86,
-    "Accuplacer_AAF": 263
-   }
-  },
-  "CS 2308": {
-   "name": "Foundations of Computer Science II",
-   "credits": 3,
-   "prereqs": [
-    "CS 1428"
-   ],
-   "category": "cs_core",
-   "offered": [
-    "fall",
-    "spring",
-    "summer"
-   ],
-   "description": "Continuation of CS 1428. OOP, data abstraction.",
-   "offered_source": "Official TXST 2025-catalog BS CS flowchart, checked 2026-12-15"
-  },
-  "CS 2315": {
-   "name": "Computer Ethics",
-   "credits": 3,
-   "prereqs": [
-    "CS 1428",
-    "COMM 1310",
-    "ENG 1310",
-    "PHIL 1305"
-   ],
-   "category": "cs_core",
-   "offered": [
-    "fall",
-    "spring"
-   ],
-   "description": "Ethics, privacy, intellectual property in computing.",
-   "note": "CORRECTED 2026-07-14: official prereq is CS 1428 AND (COMM 1310 or COMM 2338) AND (ENG 1310/1320/1321/3303) AND (PHIL 1305 or 1320), all C or better. Eduardo already satisfies all of these."
-  },
-  "CS 2318": {
-   "name": "Assembly Language",
-   "credits": 3,
-   "prereqs": [
-    "CS 2308",
-    "MATH 2358"
-   ],
-   "category": "cs_core",
-   "offered": [
-    "fall",
-    "spring",
-    "summer"
-   ],
-   "description": "Low-level programming, memory, registers, system calls.",
-   "note": "CORRECTED 2026-07-14: official prereq is CS 2308 AND MATH 2358, not just CS 1428. Credits corrected 4->3 per catalog. Interchangeable with CS 2325 (Computer Organization) for downstream prereqs.",
-   "offered_source": "Official TXST 2025-catalog BS CS flowchart, checked 2026-12-15"
-  },
-  "CS 3358": {
-   "name": "Data Structures and Algorithms",
-   "credits": 3,
-   "prereqs": [
-    "CS 2308",
-    "MATH 2358"
-   ],
-   "category": "cs_core",
-   "offered": [
-    "fall",
-    "spring",
-    "summer"
-   ],
-   "description": "Core algorithms, complexity, linked lists, trees, graphs.",
-   "offered_source": "Official TXST 2025-catalog BS CS flowchart, checked 2026-12-15"
-  },
-  "CS 3354": {
-   "name": "Object-Oriented Design and Programming",
-   "credits": 3,
-   "prereqs": [
-    "CS 3358"
-   ],
-   "category": "cs_core",
-   "offered": [
-    "fall",
-    "spring",
-    "summer"
-   ],
-   "description": "OOP design principles, patterns, UML.",
-   "note": "CORRECTED 2026-07-14: official prereq is CS 3358, not CS 2308. This means CS 3354 now comes AFTER CS 3358 in sequence, not parallel to it.",
-   "offered_source": "Official TXST 2025-catalog BS CS flowchart, checked 2026-12-15"
-  },
-  "CS 3398": {
-   "name": "Software Engineering",
-   "credits": 3,
-   "prereqs": [
-    "CS 3354",
-    "CS 3358",
-    "CS 2315"
-   ],
-   "category": "cs_core",
-   "offered": [
-    "fall",
-    "spring",
-    "summer"
-   ],
-   "description": "Software lifecycle, requirements, design, testing.",
-   "note": "CORRECTED 2026-07-14: official prereq also requires CS 2315 (or EE 2300), not just CS 3354 + CS 3358.",
-   "offered_source": "Official TXST 2025-catalog BS CS flowchart, checked 2026-12-15"
-  },
-  "CS 3339": {
-   "name": "Computer Architecture",
-   "credits": 3,
-   "prereqs": [
-    "CS 2308",
-    "CS 2318"
-   ],
-   "category": "cs_core",
-   "offered": [
-    "fall",
-    "spring",
-    "summer"
-   ],
-   "description": "CPU design, pipelining, memory hierarchy, performance. (CS 2318 or CS 2325 or EE 3320 all satisfy this slot.)",
-   "offered_source": "Official TXST 2025-catalog BS CS flowchart, checked 2026-12-15"
-  },
-  "CS 3360": {
-   "name": "Computing Systems Fundamentals",
-   "credits": 3,
-   "prereqs": [
-    "CS 2318",
-    "CS 3358"
-   ],
-   "category": "cs_core",
-   "offered": [
-    "fall",
-    "spring"
-   ],
-   "description": "OS concepts, concurrency, systems programming.",
-   "note": "CORRECTED 2026-07-14: official prereq is (CS 2318 or CS 2325 or EE 3320) AND CS 3358 — NOT CS 3339. CS 3339 is not required for CS 3360.",
-   "offered_source": "Official TXST 2025-catalog BS CS flowchart, checked 2026-12-15"
-  },
-  "CS 4371": {
-   "name": "Computer System Security",
-   "credits": 3,
-   "prereqs": [
-    "CS 3358"
-   ],
-   "category": "cs_core",
-   "offered": [
-    "fall",
-    "spring"
-   ],
-   "description": "Security principles, cryptography, vulnerabilities, defense.",
-   "offered_source": "Official TXST 2025-catalog BS CS flowchart, checked 2026-12-15"
-  },
-  "CS 4318": {
-   "name": "Compiler Construction",
-   "credits": 3,
-   "prereqs": [
-    "CS 3358"
-   ],
-   "category": "cs_project",
-   "offered": [
-    "fall",
-    "spring"
-   ],
-   "description": "Capstone project option — lexical analysis, parsing, code generation.",
-   "note": "CORRECTED 2026-07-14: course was renamed/reworked; official title is now 'Compiler Construction', prereq is CS 3358 (not CS 3398). Still listed as one of the 4 capstone project-course options in the CS BS degree plan."
-  },
-  "CS 4326": {
-   "name": "CS Internship",
-   "credits": 3,
-   "prereqs": [
-    "CS 3398"
-   ],
-   "category": "cs_project",
-   "offered": [
-    "fall",
-    "spring",
-    "summer"
-   ],
-   "description": "Capstone project option — industry internship.",
-   "note": "UNVERIFIED 2026-07-14: not found in the official CS course catalog PDF (mycatalog.txstate.edu/courses/cs/cs.pdf) even though it's still listed on the CS BS degree-plan page as a capstone option. May be an internship-specific number handled outside the normal catalog listing (c.f. CS 4100 Computer Science Internship, 1cr). Verify title/prereq/credits with a CS advisor before planning around it."
-  },
-  "CS 4380": {
-   "name": "Parallel Programming",
-   "credits": 3,
-   "prereqs": [
-    "CS 2318",
-    "CS 3360"
-   ],
-   "category": "cs_project",
-   "offered": [
-    "fall",
-    "spring"
-   ],
-   "description": "Capstone project option — multi-core, GPU, and distributed-memory parallel programming.",
-   "note": "CORRECTED 2026-07-14: official title is now 'Parallel Programming' (not 'Undergraduate Research'), prereq is (CS 2318 or CS 2325 or EE 3320) AND CS 3360, not CS 3398. Still listed as one of the 4 capstone project-course options in the CS BS degree plan."
-  },
-  "CS 4398": {
-   "name": "Software Engineering Project",
-   "credits": 3,
-   "prereqs": [
-    "CS 3398"
-   ],
-   "category": "cs_project",
-   "offered": [
-    "fall",
-    "spring"
-   ],
-   "description": "Capstone project option — team software project."
-  },
-  "CS 4332": {
-   "name": "Introduction to Database Systems",
-   "credits": 3,
-   "prereqs": [
-    "CS 3358"
-   ],
-   "category": "cs_elective",
-   "offered": [
-    "fall",
-    "spring"
-   ],
-   "note": "CORRECTED 2026-07-14: this replaces the old 'CS 4347 Database Systems' entry — database systems is now numbered CS 4332, not CS 4347."
-  },
-  "CS 4346": {
-   "name": "Introduction to Artificial Intelligence",
-   "credits": 3,
-   "prereqs": [
-    "CS 3358"
-   ],
-   "category": "cs_elective",
-   "offered": [
-    "fall",
-    "spring"
-   ],
-   "note": "CORRECTED 2026-07-14: prereq is CS 3358 only, MATH 3305 is NOT required for this course (that was a data error). Now includes Generative AI content per updated description."
-  },
-  "CS 4310": {
-   "name": "Computer Networks",
-   "credits": 3,
-   "prereqs": [
-    "CS 3360"
-   ],
-   "category": "cs_elective",
-   "offered": [
-    "fall",
-    "spring"
-   ],
-   "note": "CORRECTED 2026-07-14: this replaces the old 'CS 4392 Computer Networks' entry — computer networks is now numbered CS 4310, not CS 4392, and requires CS 3360 (not CS 3358)."
-  },
-  "CS 4347": {
-   "name": "Introduction to Machine Learning",
-   "credits": 3,
-   "prereqs": [
-    "CS 3358",
-    "MATH 3305"
-   ],
-   "category": "cs_elective",
-   "offered": [
-    "fall",
-    "spring"
-   ],
-   "note": "CORRECTED 2026-07-14: CS 4347 now means 'Introduction to Machine Learning' (this replaces the old 'CS 4375 Machine Learning' entry — CS 4375 no longer exists as a separate undergrad course). Still requires MATH 3305, which now requires MATH 2472 (Calc II) — this course lands late in the plan."
-  },
-  "ENG 1310": {
-   "name": "College Writing I",
-   "credits": 3,
-   "prereqs": [],
-   "category": "gen_ed",
-   "offered": [
-    "fall",
-    "spring",
-    "summer"
-   ]
-  },
-  "ENG 3303": {
-   "name": "Technical Writing",
-   "credits": 3,
-   "prereqs": [],
-   "category": "gen_ed",
-   "offered": [
-    "fall",
-    "spring"
-   ]
-  },
-  "COMM 2338": {
-   "name": "Public Speaking",
-   "credits": 3,
-   "prereqs": [],
-   "category": "gen_ed",
-   "offered": [
-    "fall",
-    "spring"
-   ]
-  },
-  "COMM 1310": {
-   "name": "Fundamentals of Human Communication",
-   "credits": 3,
-   "prereqs": [],
-   "category": "gen_ed",
-   "offered": [
-    "fall",
-    "spring",
-    "summer"
-   ]
-  },
-  "SOCI 1310": {
-   "name": "Introduction to Sociology",
-   "credits": 3,
-   "prereqs": [],
-   "category": "gen_ed",
-   "offered": [
-    "fall",
-    "spring"
-   ]
-  },
-  "MU 2313": {
-   "name": "Introduction to Fine Arts",
-   "credits": 3,
-   "prereqs": [],
-   "category": "gen_ed",
-   "offered": [
-    "fall",
-    "spring"
-   ]
-  },
-  "PHIL 1305": {
-   "name": "Philosophy and Critical Thinking",
-   "credits": 3,
-   "prereqs": [],
-   "category": "gen_ed",
-   "offered": [
-    "fall",
-    "spring"
-   ]
-  },
-  "HIST 1310": {
-   "name": "History of the United States to 1877",
-   "credits": 3,
-   "prereqs": [],
-   "category": "gen_ed",
-   "offered": [
-    "fall",
-    "spring",
-    "summer"
-   ]
-  },
-  "HIST 1320": {
-   "name": "History of the United States Since 1877",
-   "credits": 3,
-   "prereqs": [],
-   "category": "gen_ed",
-   "offered": [
-    "fall",
-    "spring",
-    "summer"
-   ]
-  },
-  "POSI 2310": {
-   "name": "Principles of American Government",
-   "credits": 3,
-   "prereqs": [],
-   "category": "gen_ed",
-   "offered": [
-    "fall",
-    "spring",
-    "summer"
-   ]
-  },
-  "POSI 2320": {
-   "name": "Functions of American Government",
-   "credits": 3,
-   "prereqs": [],
-   "category": "gen_ed",
-   "offered": [
-    "fall",
-    "spring"
-   ]
-  },
-  "BIO 1331": {
-   "name": "Organismal Biology",
-   "credits": 3,
-   "prereqs": [],
-   "category": "natural_science",
-   "offered": [
-    "fall",
-    "spring"
-   ]
-  },
-  "BIO 1131": {
-   "name": "Organismal Biology Lab",
-   "credits": 1,
-   "prereqs": [],
-   "category": "natural_science",
-   "offered": [
-    "fall",
-    "spring"
-   ]
-  },
-  "BIO 1330": {
-   "name": "Cell and Molecular Biology",
-   "credits": 3,
-   "prereqs": [],
-   "category": "natural_science",
-   "offered": [
-    "fall",
-    "spring"
-   ]
-  },
-  "BIO 1130": {
-   "name": "Cell and Molecular Biology Lab",
-   "credits": 1,
-   "prereqs": [],
-   "category": "natural_science",
-   "offered": [
-    "fall",
-    "spring"
-   ]
-  },
-  "ACC 2301": {
-   "name": "Accounting in Organizations and Society",
-   "credits": 3,
-   "prereqs": [],
-   "category": "open_elective",
-   "offered": [
-    "fall",
-    "spring"
-   ]
-  },
-  "ECO 2315": {
-   "name": "Principles of Macroeconomics",
-   "credits": 3,
-   "prereqs": [],
-   "category": "open_elective",
-   "offered": [
-    "fall",
-    "spring",
-    "summer"
-   ]
+  "degree_requirements": {
+    "CS": {
+      "total_credits": 120,
+      "required_cs_core": [
+        "CS 1428",
+        "CS 2308",
+        "CS 2315",
+        "CS 2318",
+        "CS 3358",
+        "CS 3354",
+        "CS 3398",
+        "CS 3339",
+        "CS 3360",
+        "CS 4371"
+      ],
+      "required_cs_project_choose_one": [
+        "CS 4318",
+        "CS 4326",
+        "CS 4380",
+        "CS 4398"
+      ],
+      "cs_advanced_electives_credits_needed": 12,
+      "cs_elective_pool": [
+        "CS 4332",
+        "CS 4346",
+        "CS 4310",
+        "CS 4347"
+      ],
+      "cs_elective_pool_note": "CORRECTED 2026-07-14: old pool listed CS 4392/CS 4352/CS 4375, which no longer exist under those numbers in the official catalog (see per-course notes). CS 4318 and CS 4380 also count as electives if not used as the capstone project course. Any other 3000/4000-level CS course not already required also counts — this pool is illustrative, not exhaustive; verify full list with advisor.",
+      "required_math": [
+        "MATH 2471",
+        "MATH 2472",
+        "MATH 2358",
+        "MATH 3398",
+        "MATH 3305"
+      ],
+      "math_prereq_chain": [
+        "MATH 1315",
+        "MATH 2417",
+        "MATH 2471",
+        "MATH 2472"
+      ],
+      "math_placement_test_bypass": {
+        "note": "Texas State's Accuplacer 'Next-Generation Advanced Algebra and Functions' (AAF) test can let a student skip MATH 2417 (Pre-Calc) entirely and register directly for MATH 2471 (Calc I) if they score high enough. Administered by TEMC (Testing, Evaluation & Measurement Center) at San Marcos/Round Rock campuses or remotely.",
+        "score_for_MATH_2417_placement": 263,
+        "score_for_MATH_2471_direct_placement": 276,
+        "cost": "$25 in-person fee (TXST students); +$25 if not finished within 2 business days; ~$30 voucher + vendor fee for remote testing",
+        "format": "Untimed but adaptive, ~1.5-2 hours",
+        "requirement": "Must complete a Pre-Assessment Activity before testing (TXST students)",
+        "source": "https://www.txst.edu/temc/services/testing-lab-services/placement-and-readiness/accuplacer.html",
+        "verified": "2026-07-14"
+      },
+      "required_core_gen_ed": [
+        "ENG 1310",
+        "ENG 3303",
+        "COMM 1310",
+        "MU 2313",
+        "SOCI 1310",
+        "PHIL 1305",
+        "HIST 1310",
+        "HIST 1320",
+        "POSI 2310",
+        "POSI 2320"
+      ],
+      "required_core_gen_ed_note": "CORRECTED 2026-08-19: was COMM 2338, should be COMM 1310. Per the 2025 catalog's core-curriculum table, Core 091 for CS majors specifically requires COMM 1310 (TCCN SPCH 1311) — COMM 2338 is only an alternate prereq path for CS 2315, not a gen-ed substitute for CS majors.",
+      "required_natural_science": [
+        "BIO 1331",
+        "BIO 1131",
+        "BIO 1330",
+        "BIO 1130"
+      ],
+      "notes": [
+        "PRE-MAJOR: Must qualify for MATH 2471 (Calc I) to be formally admitted to CS major. This can be done either by completing MATH 2417 with a C+ OR by testing into it directly via the AAF placement test (see math_placement_test_bypass above).",
+        "Natural Science: 8 hrs from one science (BIO 1331+1131+1330+1130) + 4 additional hrs from a different science (e.g., CHEM or PHYS).",
+        "Engineering Technology minor: 18 credits of TEC courses (9 upper-division), selected by conference with ET advisor.",
+        "Grade rule: C or better required in all CS, ENG, and MATH courses counting toward the CS major.",
+        "Residency: 30 of 120 credits must be earned at Texas State.",
+        "CATALOG VERIFIED 2026-07-14 against mycatalog.txstate.edu (official TXST course catalog PDF + degree plan page). Several CS course numbers/prereqs changed from what was previously recorded here — see per-course 'note' fields for details.",
+        "RE-VERIFIED 2026-08-19 against the official 2025-catalog-year CS BS major map (docs.gato.txst.edu/723313/2025 - BS - Computer Science.pdf) and live mycatalog.txstate.edu course search. Fixed CS 4326 (was wrong/unverified) and the COMM 1310/2338 gen-ed mixup — see those courses' notes.",
+        "CATALOG YEAR WARNING: mycatalog.txstate.edu's live/default site now serves the 2026-2027 catalog, which changed the CS core sequence (adds CS 2325 as a required core course, drops CS 3339 from the required core). This data file intentionally targets the 2025-2026 catalog year per the student's presumed cohort. If the student is actually on the 2026-2027 catalog (or later), this data needs a full re-pass — confirm catalog year with the student/advisor before trusting course requirements."
+      ]
+    }
   }
- },
- "degree_requirements": {
-  "CS": {
-   "total_credits": 120,
-   "credits_applied": 66,
-   "required_cs_core": [
-    "CS 1428",
-    "CS 2308",
-    "CS 2315",
-    "CS 2318",
-    "CS 3358",
-    "CS 3354",
-    "CS 3398",
-    "CS 3339",
-    "CS 3360",
-    "CS 4371"
-   ],
-   "required_cs_project_choose_one": [
-    "CS 4318",
-    "CS 4326",
-    "CS 4380",
-    "CS 4398"
-   ],
-   "cs_advanced_electives_credits_needed": 12,
-   "cs_elective_pool": [
-    "CS 4332",
-    "CS 4346",
-    "CS 4310",
-    "CS 4347"
-   ],
-   "cs_elective_pool_note": "CORRECTED 2026-07-14: old pool listed CS 4392/CS 4352/CS 4375, which no longer exist under those numbers in the official catalog (see per-course notes). CS 4318 and CS 4380 also count as electives if not used as the capstone project course. Any other 3000/4000-level CS course not already required also counts — this pool is illustrative, not exhaustive; verify full list with advisor.",
-   "required_math": [
-    "MATH 2471",
-    "MATH 2472",
-    "MATH 2358",
-    "MATH 3398",
-    "MATH 3305"
-   ],
-   "math_prereq_chain": [
-    "MATH 1315",
-    "MATH 2417",
-    "MATH 2471",
-    "MATH 2472"
-   ],
-   "math_placement_test_bypass": {
-    "note": "Texas State's Accuplacer 'Next-Generation Advanced Algebra and Functions' (AAF) test can let a student skip MATH 2417 (Pre-Calc) entirely and register directly for MATH 2471 (Calc I) if they score high enough. Administered by TEMC (Testing, Evaluation & Measurement Center) at San Marcos/Round Rock campuses or remotely.",
-    "score_for_MATH_2417_placement": 263,
-    "score_for_MATH_2471_direct_placement": 276,
-    "cost": "$25 in-person fee (TXST students); +$25 if not finished within 2 business days; ~$30 voucher + vendor fee for remote testing",
-    "format": "Untimed but adaptive, ~1.5-2 hours",
-    "requirement": "Must complete a Pre-Assessment Activity before testing (TXST students)",
-    "source": "https://www.txst.edu/temc/services/testing-lab-services/placement-and-readiness/accuplacer.html",
-    "verified": "2026-07-14"
-   },
-   "required_core_gen_ed": [
-    "ENG 1310",
-    "ENG 3303",
-    "COMM 2338",
-    "MU 2313",
-    "SOCI 1310",
-    "PHIL 1305",
-    "HIST 1310",
-    "HIST 1320",
-    "POSI 2310",
-    "POSI 2320"
-   ],
-   "required_natural_science": [
-    "BIO 1331",
-    "BIO 1131",
-    "BIO 1330",
-    "BIO 1130"
-   ],
-   "notes": [
-    "PRE-MAJOR: Must qualify for MATH 2471 (Calc I) to be formally admitted to CS major. This can be done either by completing MATH 2417 with a C+ OR by testing into it directly via the AAF placement test (see math_placement_test_bypass above).",
-    "Natural Science: 8 hrs from one science (BIO 1331+1131+1330+1130) + 4 additional hrs from a different science (e.g., CHEM or PHYS).",
-    "Engineering Technology minor: 18 credits of TEC courses (9 upper-division), selected by conference with ET advisor.",
-    "Grade rule: C or better required in all CS, ENG, and MATH courses counting toward the CS major.",
-    "Residency: 30 of 120 credits must be earned at Texas State.",
-    "CATALOG VERIFIED 2026-07-14 against mycatalog.txstate.edu (official TXST course catalog PDF + degree plan page). Several CS course numbers/prereqs changed from what was previously recorded here — see per-course 'note' fields for details. CS 4326 could not be verified in the official catalog PDF and should be confirmed with an advisor."
-   ]
-  }
- }
 }
